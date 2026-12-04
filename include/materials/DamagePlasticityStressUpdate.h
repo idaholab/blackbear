@@ -26,7 +26,24 @@ public:
 
 protected:
   virtual void initQpStatefulProperties() override;
-  virtual void finalizeReturnProcess(const RankTwoTensor & rotation_increment) override;
+
+  using MultiParameterPlasticityStressUpdate::updateState;
+  /**
+   * Runs the base-class return map, then writes the damage variable and the output
+   * properties. The base class returns early on an elastic step (admissible trial stress),
+   * so anything written only inside the return-map callbacks would not be updated on that
+   * step. MOOSE swaps the current and old slots of stateful properties instead of copying
+   * them, so an unwritten damage_variable would alternate between its last two values.
+   */
+  virtual void updateState(RankTwoTensor & strain_increment,
+                           RankTwoTensor & inelastic_strain_increment,
+                           const RankTwoTensor & rotation_increment,
+                           RankTwoTensor & stress_new,
+                           const RankTwoTensor & stress_old,
+                           const RankFourTensor & elasticity_tensor,
+                           const RankTwoTensor & elastic_strain_old,
+                           bool compute_full_tangent_operator,
+                           RankFourTensor & tangent_operator) override;
 
 private:
   ///Yield function tolerance (user parameter)

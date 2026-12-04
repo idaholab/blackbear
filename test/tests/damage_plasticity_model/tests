@@ -55,6 +55,27 @@
       detail = ' in shear loading.'
     []
   []
+  [elastic_step_damage]
+    issues = '#462'
+    requirement = 'The damaged plasticity model shall update the damage variable on elastic steps,'
+    [elastic_hold]
+      type = 'CSVDiff'
+      input = 'elastic_step_damage.i'
+      csvdiff = 'elastic_step_damage_hold_out.csv'
+      cli_args = "Functions/disp_path/x='0 3 20 26 30 38'
+                  Functions/disp_path/y='0 0 1e-3 9.75e-4 9.75e-4 1e-3'
+                  Executioner/end_time=38
+                  Outputs/file_base=elastic_step_damage_hold_out"
+      detail = ' keeping it zero at zero stress and constant during an elastic hold in tension.'
+    []
+    [elastic_reversal]
+      type = 'CSVDiff'
+      input = 'elastic_step_damage.i'
+      csvdiff = 'elastic_step_damage_reversal_out.csv'
+      cli_args = 'Outputs/file_base=elastic_step_damage_reversal_out'
+      detail = ' giving stiffness recovery when the stress reverses into compression and the tensile value again on reloading.'
+    []
+  []
   [error_message_check]
     requirement = 'Blackbear shall produce an error message when input required for the inelastic_models are not properly set by user:'
     [inelastic_models_name]
