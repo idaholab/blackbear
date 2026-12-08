@@ -6,6 +6,7 @@
     requirement = "AverageExtensionRatio computes the average extension ratio between two sets of points specified in two arrays: `first_point` and `last_point`. It should result in error when sizes of `first_point` and `last_point` do not match and size of `first_point` is zero "
     [computation_average_extension_ratio]
       type = 'CSVDiff'
+      min_slots = 2 # 1622 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'AverageExtensionRatio.i'
       csvdiff = 'AverageExtensionRatio_out.csv'
       detail = "The system shall provide a postprocessor that computes the average extension ratio between two sets of points."

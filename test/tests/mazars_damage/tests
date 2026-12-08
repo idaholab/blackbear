@@ -6,6 +6,7 @@
                   'predicting the correct response of a unit cube loaded '
     [mazars_tension]
       type = 'Exodiff'
+      min_slots = 2 # 1650 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'mazars.i'
       cli_args = 'Outputs/file_base=mazars_tension_out'
       exodiff = 'mazars_tension_out.e'

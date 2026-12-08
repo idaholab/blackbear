@@ -5,6 +5,7 @@
     requirement = 'Blackbear shall capture the bond-slip relation between concrete and rebars '
     [perfect_plastic]
       type = 'CSVDiff'
+      min_slots = 2 # 1665 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'RCBeam_elastic_constraint.i'
       cli_args = 'Constraints/rebar_x/bondslip_model=elastic_perfect_plastic_model '
                 'Constraints/rebar_y/bondslip_model=elastic_perfect_plastic_model '
