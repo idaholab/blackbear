@@ -5,6 +5,7 @@
     requirement = 'BlackBear shall compute logarithmic viscoelastic behavior of concrete '
     [concrete_logcreep_standard]
       type = 'Exodiff'
+      min_slots = 2 # 1651 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'concrete_logcreep.i'
       exodiff = 'concrete_logcreep_out.e'
       detail = 'under standard conditions, '

@@ -6,6 +6,7 @@
     [maqbeth]
       detail = 'Using mass lumping and using a moisture model that does not provide moisture capacity'
       type = 'Exodiff'
+      min_slots = 2 # 1656 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'maqbeth_1d.i'
       exodiff = 'maqbeth_1d_out.e'
       rel_err = 1e-6

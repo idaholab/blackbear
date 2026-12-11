@@ -23,6 +23,7 @@
     []
     [ad_steel_creep_damage_2d]
       type = 'Exodiff'
+      min_slots = 2 # 1659 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'ad_steel_creep_damage_2d.i'
       exodiff = 'ad_steel_creep_damage_2d_out.e'
       detail = 'and apply it to reduce the finite element stress of a simple two-dimensional problem to simulate'

@@ -2,6 +2,7 @@
   issues = '#416'
   [manual]
     type = 'Exodiff'
+    min_slots = 2 # 1602 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4425318/, over the 1600 MB per slot limit
     input = 'manual.i'
     exodiff = 'manual_out.e'
     design = 'ADMovingEllipsoidalHeatSource.md SpatioTemporalPath.md'

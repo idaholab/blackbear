@@ -7,6 +7,7 @@
                   'demonstrated with '
     [case1]
       type = 'Exodiff'
+      min_slots = 2 # 1674 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'asr_validation.i'
       exodiff = 'asr_validation_case1_out.e'
       custom_cmp = 'asr_validation.cmp'

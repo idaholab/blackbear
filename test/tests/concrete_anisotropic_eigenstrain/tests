@@ -9,6 +9,7 @@
                   'coordinate directions '
     [concrete_free_expansion]
       type = 'CSVDiff'
+      min_slots = 2 # 1648 MB per slot observed in the Valgrind step of https://civet.inl.gov/job/4318638/, over the 1600 MB per slot limit
       input = 'concrete_anisotropic_eigenstrain.i'
       csvdiff = 'concrete_free_expansion_out.csv'
       abs_zero = 1e-5
