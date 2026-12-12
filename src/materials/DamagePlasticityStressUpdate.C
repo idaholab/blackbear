@@ -154,8 +154,46 @@ DamagePlasticityStressUpdate::initQpStatefulProperties()
 }
 
 void
-DamagePlasticityStressUpdate::finalizeReturnProcess(const RankTwoTensor & /*rotation_increment*/)
+DamagePlasticityStressUpdate::updateState(RankTwoTensor & strain_increment,
+                                          RankTwoTensor & inelastic_strain_increment,
+                                          const RankTwoTensor & rotation_increment,
+                                          RankTwoTensor & stress_new,
+                                          const RankTwoTensor & stress_old,
+                                          const RankFourTensor & elasticity_tensor,
+                                          const RankTwoTensor & elastic_strain_old,
+                                          bool compute_full_tangent_operator,
+                                          RankFourTensor & tangent_operator)
 {
+  MultiParameterPlasticityStressUpdate::updateState(strain_increment,
+                                                    inelastic_strain_increment,
+                                                    rotation_increment,
+                                                    stress_new,
+                                                    stress_old,
+                                                    elasticity_tensor,
+                                                    elastic_strain_old,
+                                                    compute_full_tangent_operator,
+                                                    tangent_operator);
+
+  // Everything below runs on both the elastic early return and the plastic path. At this
+  // point stress_new is the admissible effective (undamaged) stress and _intnl[_qp] is the
+  // current kappa: on an elastic step the base class has copied kappa from the old state.
+  std::vector<Real> sp(_num_sp);
+  computeStressParams(stress_new, sp);
+
+  // D is recomputed, not copied from the old state, because it depends on the current
+  // stress through the stiffness-recovery factor s = s0 + (1 - s0) * weighfac.
+  // damageVar also writes the tensile and compressive damage properties (_tD, _cD).
+  const Real D = damageVar(sp, _intnl[_qp]);
+  _D[_qp] = D;
+  // Output only: principal stresses scaled by the D just computed. These are NOT the stress
+  // returned by the material, which ComputeMultipleInelasticDamageStress scales by D_old.
+  _sigma0[_qp] = (1. - D) * sp[0];
+  _sigma1[_qp] = (1. - D) * sp[1];
+  _sigma2[_qp] = (1. - D) * sp[2];
+  _intnl0[_qp] = _intnl[_qp][0];
+  _intnl1[_qp] = _intnl[_qp][1];
+
+  // principal plastic strains; the base class has updated _plastic_strain on both paths
   std::vector<Real> eigstrain;
   _plastic_strain[_qp].symmetricEigenvalues(eigstrain);
   _min_ep[_qp] = eigstrain[0];
@@ -224,7 +262,7 @@ void
 DamagePlasticityStressUpdate::setStressAfterReturnV(const RankTwoTensor & /*stress_trial*/,
                                                     const std::vector<Real> & stress_params,
                                                     Real /*gaE*/,
-                                                    const std::vector<Real> & intnl,
+                                                    const std::vector<Real> & /*intnl*/,
                                                     const yieldAndFlow & /*smoothed_q*/,
                                                     const RankFourTensor & /*Eijkl*/,
                                                     RankTwoTensor & stress) const
@@ -233,14 +271,8 @@ DamagePlasticityStressUpdate::setStressAfterReturnV(const RankTwoTensor & /*stre
   stress = RankTwoTensor(stress_params[0], stress_params[1], stress_params[2], 0.0, 0.0, 0.0);
   // rotate to the original frame
   stress = _eigvecs * stress * (_eigvecs.transpose());
-  //   _dir[_qp] = _eigvecs;
-  Real D = damageVar(stress_params, intnl);
-  _sigma0[_qp] = (1. - D) * stress_params[0];
-  _sigma1[_qp] = (1. - D) * stress_params[1];
-  _sigma2[_qp] = (1. - D) * stress_params[2];
-  _intnl0[_qp] = intnl[0];
-  _intnl1[_qp] = intnl[1];
-  _D[_qp] = D;
+  // the damage variable and the output properties are written in updateState, which also
+  // runs on elastic steps where this function is not called
 }
 
 void
@@ -623,7 +655,10 @@ DamagePlasticityStressUpdate::weighfac(const std::vector<Real> & stress_params, 
     else
       Dr += -stress_params[i];
   }
-  wf = Nr / Dr;
+  // At zero stress the ratio is 0/0; the weight is set to zero there, as in the definition of
+  // the stress weight r = sum<sigma_i> / sum|sigma_i| (r = 0 at zero stress) in
+  // DamagePlasticityStressUpdate.md.
+  wf = Dr > 0. ? Nr / Dr : 0.;
 }
 
 void
@@ -649,10 +684,20 @@ DamagePlasticityStressUpdate::dweighfac(const std::vector<Real> & stress_params,
       dDr[i] = -1.;
     }
   }
-  wf = Nr / Dr;
-
-  for (unsigned i = 0; i < _num_sp; ++i)
-    dwf[i] = (dNr[i] - wf * dDr[i]) / Dr;
+  if (Dr > 0.)
+  {
+    wf = Nr / Dr;
+    for (unsigned i = 0; i < _num_sp; ++i)
+      dwf[i] = (dNr[i] - wf * dDr[i]) / Dr;
+  }
+  else
+  {
+    // zero stress: weight set to zero (as in weighfac); the derivative does not exist here,
+    // so zero is used as a numerical convention
+    wf = 0.;
+    for (unsigned i = 0; i < _num_sp; ++i)
+      dwf[i] = 0.;
+  }
 }
 
 Real
