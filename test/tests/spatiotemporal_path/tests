@@ -6,7 +6,7 @@
     exodiff = 'manual_out.e'
     design = 'ADMovingEllipsoidalHeatSource.md SpatioTemporalPath.md'
     requirement = 'The system shall be able to use a manually defined path to evolve the heat source.'
-    min_slots = 2 # 1639 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1639 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [csv]
     type = 'Exodiff'
@@ -14,7 +14,7 @@
     exodiff = 'csv_out.e'
     design = 'ADMovingEllipsoidalHeatSource.md SpatioTemporalPath.md'
     requirement = 'The system shall be able to use a CSV-defined path to evolve the heat source.'
-    min_slots = 2 # 1641 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1641 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [corner]
     type = 'CSVDiff'
@@ -23,7 +23,7 @@
     design = 'SpatioTemporalPath.md'
     requirement = 'The system shall turn the heat source to follow the next segment at a corner '
                   'and keep it at the final location once it reaches the end of the path.'
-    min_slots = 2 # 1624 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1624 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [esm]
     type = 'Exodiff'
@@ -32,7 +32,7 @@
     design = 'SpatioTemporalPathElementSubdomainModifier.md'
     mesh_mode = 'REPLICATED'
     requirement = 'The system shall be able to use a SpatioTemporalPath to modify element subdomains.'
-    min_slots = 2 # 1642 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1642 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [esm_hsource]
     type = 'Exodiff'
@@ -40,7 +40,7 @@
     exodiff = "esm_hsource_out.e-s011"
     design = 'SpatioTemporalHeatAction.md'
     requirement = 'The system shall be able to use a SpatioTemporalHeat to set a path-based heat source kernel.'
-    min_slots = 2 # 1669 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1669 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [file_and_times]
     type = 'RunException'
@@ -50,7 +50,7 @@
     design = 'SpatioTemporalPath.md'
     requirement = 'The system shall reject an input that supplies both a CSV file and explicit times '
                   'for the same path.'
-    min_slots = 2 # 1588 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1588 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [missing_path_data]
     type = 'RunException'
@@ -60,7 +60,7 @@
     design = 'SpatioTemporalPath.md'
     requirement = 'The system shall require the times and locations along a path to be supplied '
                   'either in a CSV file or directly in the input file.'
-    min_slots = 2 # 1588 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1588 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [missing_path_object]
     type = 'RunException'
@@ -69,7 +69,7 @@
     expect_err = 'The requested UserObject with the name "missing_path" was not found[.]'
     design = 'ADMovingEllipsoidalHeatSource.md SpatioTemporalPath.md'
     requirement = 'The system shall require the path named by a moving heat source to be defined.'
-    min_slots = 2 # 1589 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1589 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [decreasing_times]
     type = 'RunException'
@@ -78,7 +78,7 @@
     expect_err = 'Invalid path times: x-values are not strictly increasing'
     design = 'SpatioTemporalPath.md'
     requirement = 'The system shall require the times along a path to be listed from earliest to latest.'
-    min_slots = 2 # 1588 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1588 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [duplicate_times]
     type = 'RunException'
@@ -87,7 +87,7 @@
     expect_err = 'Invalid path times: x-values are not strictly increasing'
     design = 'SpatioTemporalPath.md'
     requirement = 'The system shall reject two points on the same path with the same time.'
-    min_slots = 2 # 1588 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1588 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [coordinate_size_mismatch]
     type = 'RunException'
@@ -97,7 +97,7 @@
     design = 'SpatioTemporalPath.md'
     requirement = 'When users enter times and coordinates directly, the system shall require each '
                   'coordinate list to contain exactly one value for every listed time.'
-    min_slots = 2 # 1588 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1588 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [csv_without_t]
     type = 'RunException'
@@ -107,7 +107,7 @@
     design = 'SpatioTemporalPath.md'
     requirement = 'When users import a path from CSV, the system shall require a time column named t '
                   'with one time for each location.'
-    min_slots = 2 # 1588 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1588 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [invalid_path_type]
     type = 'RunException'
@@ -116,7 +116,7 @@
     expect_err = "'ConstantPostprocessor' is not a SpatioTemporalPath"
     design = 'SpatioTemporalPath.md'
     requirement = 'The system shall require a path to specify a location as a function of time.'
-    min_slots = 2 # 1567 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1567 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [initial_polynomial_reinitialization]
     type = 'RunException'
@@ -126,7 +126,7 @@
     design = 'SpatioTemporalHeatAction.md'
     requirement = 'The system shall reject polynomial reinitialization when elements are reassigned '
                   'along a heat source path at the start of the simulation.'
-    min_slots = 2 # 1567 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1567 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [unknown_target_subdomain_id]
     type = 'RunException'
@@ -136,7 +136,7 @@
     design = 'SpatioTemporalPathElementSubdomainModifier.md'
     requirement = 'When reassigning elements along a path, the system shall reject a destination '
                   'subdomain ID that does not exist in the mesh.'
-    min_slots = 2 # 1594 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1594 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
   [unknown_target_subdomain_name]
     type = 'RunException'
@@ -146,6 +146,6 @@
     design = 'SpatioTemporalPathElementSubdomainModifier.md'
     requirement = 'When reassigning elements along a path, the system shall reject a destination '
                   'subdomain name that does not exist in the mesh.'
-    min_slots = 2 # 1594 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1594 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []

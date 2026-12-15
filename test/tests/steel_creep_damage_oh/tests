@@ -27,7 +27,7 @@
       exodiff = 'ad_steel_creep_damage_2d_out.e'
       detail = 'and apply it to reduce the finite element stress of a simple two-dimensional problem to simulate'
                'creep failure when using automatic differentiation.'
-      min_slots = 2 # 1675 MB per slot observed in https://civet.inl.gov/job/4456657/
+      min_slots = 2 # 1675 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [steel_creep_damage_2d]
       type = 'Exodiff'
@@ -35,7 +35,7 @@
       exodiff = 'steel_creep_damage_2d_out.e'
       detail = 'and apply it to reduce the finite element stress of a simple two-dimensional problem to simulate'
                'creep failure when using hand-coded Jacobians.'
-      min_slots = 2 # 1674 MB per slot observed in https://civet.inl.gov/job/4456657/
+      min_slots = 2 # 1674 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [vector]

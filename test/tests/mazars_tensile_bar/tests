@@ -9,6 +9,6 @@
     use_old_floor = true
     requirement = 'BlackBear shall provide the Mazars scalar damage model for concrete, correctly '
                   'predicting the response of a multi-element concrete bar loaded in tension'
-    min_slots = 2 # 1662 MB per slot observed in https://civet.inl.gov/job/4456657/
+    min_slots = 2 # 1662 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []
