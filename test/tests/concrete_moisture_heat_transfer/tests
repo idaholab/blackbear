@@ -10,7 +10,7 @@
       exodiff = 'maqbeth_1d_out.e'
       rel_err = 1e-6
       abs_zero = 1e-10
-      min_slots = 2 # 1675 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1675 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [maqbeth_xi]
       detail = 'Using mass lumping and using a moisture model that provides moisture capacity'
@@ -20,7 +20,7 @@
       exodiff = 'maqbeth_1d_xi_out.e'
       rel_err = 1e-6
       abs_zero = 1e-10
-      min_slots = 2 # 1676 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1676 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [maqbeth_nolump]
       detail = 'Without using mass lumping and using a moisture model that does not provide moisture capacity'
@@ -30,7 +30,7 @@
       exodiff = 'maqbeth_1d_nolump_out.e'
       rel_err = 1e-6
       abs_zero = 1e-10
-      min_slots = 2 # 1674 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1674 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [maqbeth_nolump_xi]
       detail = 'Without using mass lumping and using a moisture model that provides moisture capacity'
@@ -40,7 +40,7 @@
       exodiff = 'maqbeth_1d_nolump_xi_out.e'
       rel_err = 1e-6
       abs_zero = 1e-10
-      min_slots = 2 # 1677 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1677 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [thermal_model]
@@ -60,7 +60,7 @@
                   'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
                  'Outputs/file_base=constant_thermal_model_out '
       detail = 'Constant thermal model.'
-      min_slots = 2 # 1632 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1632 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [asce_siliceous_thermal_model]
       type = 'CSVDiff'
@@ -77,7 +77,7 @@
                  'Tmax=800 '
                  'Outputs/file_base=asce_siliceous_thermal_model_out '
       detail = 'ASCE-1992 siliceous thermal model.'
-      min_slots = 2 # 1634 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1634 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [asce_carbonate_thermal_model]
       type = 'CSVDiff'
@@ -93,7 +93,7 @@
                  'Tmax=800 '
                  'Outputs/file_base=asce_carbonate_thermal_model_out '
       detail = 'ASCE-1992 carbonate thermal model.'
-      min_slots = 2 # 1632 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1632 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [kodur_siliceous_thermal_model]
       type = 'CSVDiff'
@@ -109,7 +109,7 @@
                  'Tmin=10 '
                  'Outputs/file_base=kodur_siliceous_thermal_model_out '
       detail = 'Kodur-2004 siliceous thermal model.'
-      min_slots = 2 # 1632 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1632 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [kodur_carbonate_thermal_model]
       type = 'CSVDiff'
@@ -125,7 +125,7 @@
                  'Tmax=1000 '
                  'Outputs/file_base=kodur_carbonate_thermal_model_out '
       detail = 'Kodur-2004 carbonate thermal model.'
-      min_slots = 2 # 1630 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1630 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [eurocode_thermal_model]
       type = 'CSVDiff'
@@ -142,7 +142,7 @@
                 'Tmax=1199 '
                 'Outputs/file_base=eurocode_thermal_model_out '
       detail = 'Eurocode-2004 thermal model.'
-      min_slots = 2 # 1632 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1632 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [moisture_model]
@@ -160,7 +160,7 @@
                 'Materials/concrete/aggregate_type=Siliceous '
                 'Outputs/file_base=bazant_moisture_model_out '
       detail = 'Bazant moisture model.'
-      min_slots = 2 # 1630 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1630 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [mensi_moisture_model]
       type = 'CSVDiff'
@@ -175,7 +175,7 @@
                 'Materials/concrete/aggregate_type=Siliceous '
                 'Outputs/file_base=mensi_moisture_model_out '
       detail = 'Mensi moisture model.'
-      min_slots = 2 # 1631 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1631 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_1_dense_moisture_model_out]
       type = 'CSVDiff'
@@ -193,7 +193,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_1_dense_moisture_model_out '
       detail = 'Xi moisture model for cement type = 1 and aggregate_pore_type = dense '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_2_dense_moisture_model_out]
       type = 'CSVDiff'
@@ -211,7 +211,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_2_dense_moisture_model_out '
       detail = 'Xi moisture model for cement type = 2 and aggregate_pore_type = dense '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_3_dense_moisture_model_out]
       type = 'CSVDiff'
@@ -229,7 +229,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_3_dense_moisture_model_out '
       detail = 'Xi moisture model for cement type = 3 and aggregate_pore_type = dense '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_4_dense_moisture_model_out]
       type = 'CSVDiff'
@@ -247,7 +247,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_4_dense_moisture_model_out '
       detail = 'Xi moisture model for cement type = 4 and aggregate_pore_type = dense '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_1_porous_moisture_model_out]
       type = 'CSVDiff'
@@ -265,7 +265,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_1_porous_moisture_model_out '
       detail = 'Xi moisture model for cement type = 1 and aggregate_pore_type = porous '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_2_porous_moisture_model_out]
       type = 'CSVDiff'
@@ -283,7 +283,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_2_porous_moisture_model_out '
       detail = 'Xi moisture model for cement type = 2 and aggregate_pore_type = porous '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_3_porous_moisture_model_out]
       type = 'CSVDiff'
@@ -301,7 +301,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_3_porous_moisture_model_out '
       detail = 'Xi moisture model for cement type = 3 and aggregate_pore_type = porous '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_4_porous_moisture_model_out]
       type = 'CSVDiff'
@@ -319,7 +319,7 @@
                  'Materials/concrete/aggregate_type=Siliceous '
                  'Outputs/file_base=xi_4_porous_moisture_model_out '
       detail = 'Xi moisture model for cement type = 4 and aggregate_pore_type = porous '
-      min_slots = 2 # 1635 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1635 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [error_message_check]
@@ -337,7 +337,7 @@
                 'Materials/concrete/critical_relative_humidity=0.75 '
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
       detail = "Constant thermal model shall generate error if ref_density is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [constant_thermal_ref_specific_heat]
       type = 'RunException'
@@ -352,7 +352,7 @@
                 'Materials/concrete/critical_relative_humidity=0.75 '
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
       detail = "Constant thermal model shall generate error if ref_specific_heat is not set by user."
-      min_slots = 2 # 1608 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1608 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [constant_thermal_ref_thermal_conductivity]
       type = 'RunException'
@@ -367,7 +367,7 @@
                 'Materials/concrete/critical_relative_humidity=0.75 '
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
       detail = "Constant thermal model shall generate error if ref_thermal_conductivity is not set by user."
-      min_slots = 2 # 1608 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1608 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [asce_thermal_aggregate_type]
       type = 'RunException'
@@ -380,7 +380,7 @@
                 'Materials/concrete/critical_relative_humidity=0.75 '
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
       detail = "ASCE-1992 thermal model shall generate error if aggregate_type is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [kodur_thermal_aggregate_type]
       type = 'RunException'
@@ -393,7 +393,7 @@
                 'Materials/concrete/critical_relative_humidity=0.75 '
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
       detail = "Kodur-2004 thermal model shall generate error if aggregate_type is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [eurocode_thermal_ref_density]
       type = 'RunException'
@@ -408,7 +408,7 @@
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
                 'Outputs/file_base=eurocode_thermal_model_out '
       detail = 'Eurocode-2004 thermal model shall generate error if ref_density is not set by user.'
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [eurocode_thermal_ref_specific_heat]
       type = 'RunException'
@@ -423,7 +423,7 @@
                 'Materials/concrete/coupled_moisture_diffusivity_factor=1e-5 '
                 'Outputs/file_base=eurocode_thermal_model_out '
       detail = 'Eurocode-2004 thermal model shall generate error if ref_specific_heat is not set by user.'
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [bazant_moisture_model_D1]
       type = 'RunException'
@@ -436,7 +436,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Bazant moisture model shall generate error if D1 is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [bazant_moisture_model_n]
       type = 'RunException'
@@ -449,7 +449,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Bazant moisture model shall generate error if n is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [bazant_moisture_model_critical_relative_humidity]
       type = 'RunException'
@@ -462,7 +462,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Bazant moisture model shall generate error if critical_relative_humidity is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [bazant_moisture_model_coupled_moisture_diffusivity_factor]
       type = 'RunException'
@@ -475,7 +475,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Bazant moisture model shall generate error if coupled_moisture_diffusivity_factor is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [mensi_moisture_model_A]
       type = 'RunException'
@@ -488,7 +488,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Mensi moisture model shall generate error if A is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [mensi_moisture_model_B]
       type = 'RunException'
@@ -501,7 +501,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Mensi moisture model shall generate error if B is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [mensi_moisture_model_cement_mass]
       type = 'RunException'
@@ -514,7 +514,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Mensi moisture model shall generate error if cement_mass is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [mensi_moisture_model_water_to_cement_ratio]
       type = 'RunException'
@@ -527,7 +527,7 @@
                 'Materials/concrete/thermal_model=KODUR-2004 '
                 'Materials/concrete/aggregate_type=Siliceous '
       detail = "Mensi moisture model shall generate error if water_to_cement_ratio is not set by user."
-      min_slots = 2 # 1604 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1604 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_cement_type]
       type = 'RunException'
@@ -543,7 +543,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if cement_type is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_agg_pore_type]
       type = 'RunException'
@@ -559,7 +559,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if aggregate_pore_type is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_agg_vol_frac]
       type = 'RunException'
@@ -575,7 +575,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if aggregate_vol_fraction is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_concrete_cure_time]
       type = 'RunException'
@@ -591,7 +591,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if concrete_cure_time is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_cement_mass]
       type = 'RunException'
@@ -607,7 +607,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if cement_mass is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_aggregate_mass]
       type = 'RunException'
@@ -623,7 +623,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if aggregate_mass is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_water_to_cement_ratio]
       type = 'RunException'
@@ -639,7 +639,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if water_to_cement_ratio is not set by user."
-      min_slots = 2 # 1607 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1607 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [xi_moisture_model_water_to_cement_ratio_below_05]
       type = 'RunException'
@@ -656,7 +656,7 @@
                  'Materials/concrete/thermal_model=KODUR-2004 '
                  'Materials/concrete/aggregate_type=Siliceous '
       detail = "Xi moisture model shall generate error if water_to_cement_ratio is set < 0.5."
-      min_slots = 2 # 1608 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1608 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [kodur_siliceous_T_outside_range]
       type = 'RunException'
@@ -671,7 +671,7 @@
                 'Materials/concrete/water_to_cement_ratio=0.5 '
                 'Tmax=650 '
       detail = "Kodur-2004 thermal model shall generate error if temperature is more than 635."
-      min_slots = 2 # 1634 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1634 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [kodur_carbonate_T_outside_range]
       type = 'RunException'
@@ -686,7 +686,7 @@
                 'Materials/concrete/water_to_cement_ratio=0.5 '
                 'Tmax=1100 '
       detail = "Kodur-2004 thermal model shall generate error if temperature is more than 1100."
-      min_slots = 2 # 1634 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1634 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [eurocode_T_outside_range]
       type = 'RunException'
@@ -703,7 +703,7 @@
                 'Tmin=10 '
                 'Tmax=1300 '
       detail = "EUROCODE-2004 thermal model shall generate error if temperature is more than 1200."
-      min_slots = 2 # 1634 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1634 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [bazant_T_outside_range]
       type = 'RunException'
@@ -719,7 +719,7 @@
                 'Outputs/file_base=bazant_moisture_model_out '
                 'Tmin=0 '
       detail = "Bazant moisture model shall generate error if temperature is less than 25."
-      min_slots = 2 # 1627 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1627 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
 []

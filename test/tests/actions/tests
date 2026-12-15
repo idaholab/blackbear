@@ -13,7 +13,7 @@
       detail = 'without using an action'
       custom_cmp = 'EqualValueEmbeddedConstraint.cmp'
       mesh_mode = replicated
-      min_slots = 2 # 1690 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1690 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [with_action]
       prereq = EqualValueEmbeddedConstraintAction/without_action
@@ -25,7 +25,7 @@
                'results as without using the action.'
       custom_cmp = 'EqualValueEmbeddedConstraint.cmp'
       mesh_mode = replicated
-      min_slots = 2 # 1689 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1689 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [with_action_multiple_blocks]
       prereq = EqualValueEmbeddedConstraintAction/with_action
@@ -37,7 +37,7 @@
                'as without using the action.'
       custom_cmp = 'EqualValueEmbeddedConstraint.cmp'
       mesh_mode = replicated
-      min_slots = 2 # 1695 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1695 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
 
@@ -48,6 +48,6 @@
     cli_args = "Constraints/EqualValueEmbeddedConstraint/batch/primary_variable='disp_x disp_y'"
     allow_test_objects = True
     requirement = "The EqualValueEmbeddedConstraintAction shall generate an error if sizes of 'primary_variable' and 'variable' are different"
-    min_slots = 2 # 1568 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1568 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []

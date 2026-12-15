@@ -8,35 +8,35 @@
       input = 'concrete_logcreep.i'
       exodiff = 'concrete_logcreep_out.e'
       detail = 'under standard conditions, '
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [concrete_logcreep_drying]
       type = 'Exodiff'
       input = 'concrete_logcreep_drying.i'
       exodiff = 'concrete_logcreep_drying_out.e'
       detail = 'under drying conditions, '
-      min_slots = 2 # 1663 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1663 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [concrete_logcreep_humidity]
       type = 'Exodiff'
       input = 'concrete_logcreep_humidity.i'
       exodiff = 'concrete_logcreep_humidity_out.e'
       detail = 'under low relative humidity, '
-      min_slots = 2 # 1661 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1661 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [concrete_logcreep_norec]
       type = 'Exodiff'
       input = 'concrete_logcreep_norec.i'
       exodiff = 'concrete_logcreep_norec_out.e'
       detail = 'without recoverable creep, '
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [concrete_logcreep_temp]
       type = 'Exodiff'
       input = 'concrete_logcreep_temp.i'
       exodiff = 'concrete_logcreep_temp_out.e'
       detail = 'and at high temperature.'
-      min_slots = 2 # 1663 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1663 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
 []

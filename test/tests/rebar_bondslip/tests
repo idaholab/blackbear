@@ -13,7 +13,7 @@
       abs_zero = 1e-5
       detail = 'with a manually computed rebar bondslip jacobian for a perfect plastic response, '
       mesh_mode = replicated
-      min_slots = 2 # 1677 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1677 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [rebar_concrete]
       type = 'CSVDiff'
@@ -23,7 +23,7 @@
       rel_err = 2e-4
       detail = 'with a manually computed rebar bondslip jacobian for a nonlinear response, '
       mesh_mode = replicated
-      min_slots = 2 # 1677 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1677 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [AD_rebar_concrete]
       type = 'CSVDiff'
@@ -35,7 +35,7 @@
       abs_zero = 1e-5
       detail = 'and a with automatically differentiated rebar bondslip model jacobian for a nonlinear response, '
       mesh_mode = replicated
-      min_slots = 2 # 1678 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1678 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [bondslip_rebar_concrete_45]
@@ -48,6 +48,6 @@
     rel_err = 5e-2
     requirement = 'Blackbear shall capture concrete rebar bond slip in a rebar concrete model oriented at 45 degrees from the x-axis'
     mesh_mode = replicated
-    min_slots = 2 # 1680 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1680 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []
