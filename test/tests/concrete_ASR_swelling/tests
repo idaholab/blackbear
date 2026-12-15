@@ -13,6 +13,7 @@
       exodiff = 'asr_confined_strip_out.e'
       custom_cmp = 'asr_confined.cmp'
       detail = 'with anisotropic expansion strains, '
+      min_slots = 2 # 1717 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
     []
     [test_strip_kelvin]
       type = 'Exodiff'
@@ -26,6 +27,7 @@
                  'Outputs/file_base=asr_confined_strip_kelvin_out'
       custom_cmp = 'asr_confined_kelvin.cmp'
       detail = 'with anisotropic expansion strains and temperature in Kelvin unit, '
+      min_slots = 2 # 1714 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
     []
     [test_strip_isotropic]
       type = 'Exodiff'
@@ -35,6 +37,7 @@
                  'Outputs/file_base=asr_confined_strip_isotropic_out'
       custom_cmp = 'asr_confined.cmp'
       detail = 'with isotropic expansion strains, '
+      min_slots = 2 # 1716 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
     []
     [test_strip_in_tension]
       type = 'RunApp'
@@ -42,6 +45,7 @@
       cli_args = 'BCs/axial_load/value=10e6 '
                  'Outputs/file_base=asr_confined_strip_in_tension_out'
       detail = 'with uniaxial tenile loading, '
+      min_slots = 2 # 1718 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
     []
     [test_full]
       type = 'Exodiff'

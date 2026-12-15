@@ -9,5 +9,6 @@
     use_old_floor = true
     requirement = 'BlackBear shall provide the Mazars scalar damage model for concrete, correctly '
                   'predicting the response of a multi-element concrete bar loaded in tension'
+    min_slots = 2 # 1662 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
   []
 []
