@@ -6,7 +6,7 @@
     input = 'neml_output.i'
     csvdiff = 'neml_output_out.csv'
     requirement = 'NEMLStateAux outputs state to aux system'
-    min_slots = 2 # 1651 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1651 MB per slot observed in https://civet.inl.gov/job/4456657/
   []
   [neml_anneal_state]
     design = 'NEMLMaterialPropertyReset.md'
@@ -14,6 +14,6 @@
     input = 'neml_anneal.i'
     csvdiff = 'neml_anneal_out.csv'
     requirement = 'NEMLMaterialPropertyReset in fact resets the state variable after reaching the critical temperature'
-    min_slots = 2 # 1658 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1658 MB per slot observed in https://civet.inl.gov/job/4456657/
   []
 []

@@ -18,7 +18,7 @@
                   Outputs/file_base=concrete_free_expansion_out'
       allow_test_objects = True
       detail = 'under free expansion conditions, '
-      min_slots = 2 # 1659 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1659 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_5]
       type = 'CSVDiff'
@@ -32,7 +32,7 @@
                   Outputs/file_base=concrete_expansion_load_5_out'
       allow_test_objects = True
       detail = 'with a 5 MPa compressive pressure in the x direction, '
-      min_slots = 2 # 1659 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1659 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_50]
       type = 'CSVDiff'
@@ -46,7 +46,7 @@
                   Outputs/file_base=concrete_expansion_load_50_out'
       allow_test_objects = True
       detail = 'with a 50 MPa compressive pressure in the x direction, '
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_5_5]
       type = 'CSVDiff'
@@ -61,7 +61,7 @@
                   Outputs/file_base=concrete_expansion_load_5_5_out'
       allow_test_objects = True
       detail = 'with 5 MPa compressive pressure in the x and y directions, '
-      min_slots = 2 # 1659 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1659 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_10_10]
       type = 'CSVDiff'
@@ -76,7 +76,7 @@
                   Outputs/file_base=concrete_expansion_load_10_10_out'
       allow_test_objects = True
       detail = 'with 10 MPa compressive pressure in the x and y directions, '
-      min_slots = 2 # 1661 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1661 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_5_5_5]
       type = 'CSVDiff'
@@ -92,7 +92,7 @@
                   Outputs/file_base=concrete_expansion_load_5_5_5_out'
       allow_test_objects = True
       detail = 'with 5 MPa compressive pressure in the x, y, and z directions, '
-      min_slots = 2 # 1659 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1659 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_10_10_10]
       type = 'CSVDiff'
@@ -108,7 +108,7 @@
                   Outputs/file_base=concrete_expansion_load_10_10_10_out'
       allow_test_objects = True
       detail = 'and with 10 MPa compressive pressure in the x, y, and z directions.'
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
   []
   [error_message_check]
@@ -121,7 +121,7 @@
       expect_err = "compressive_strength is required for expansion_type = Anisotropic"
       allow_test_objects = True
       detail = "Anisotropic expansion_type shall generate error if compressive_strength is not set by user."
-      min_slots = 2 # 1620 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1620 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [expansion_stress_limit]
       type = 'RunException'
@@ -131,7 +131,7 @@
       expect_err = "expansion_stress_limit is required for expansion_type = Anisotropic"
       allow_test_objects = True
       detail = "Anisotropic expansion_type shall generate error if expansion_stress_limit is not set by user."
-      min_slots = 2 # 1620 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1620 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [tensile_strength]
       type = 'RunException'
@@ -141,7 +141,7 @@
       expect_err = "tensile_strength is required for expansion_type = Anisotropic"
       allow_test_objects = True
       detail = "Anisotropic expansion_type shall generate error if tensile_strength is not set by user."
-      min_slots = 2 # 1620 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1620 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
   []
 []

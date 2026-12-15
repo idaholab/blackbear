@@ -15,7 +15,7 @@
       cli_args = 'Materials/microcracking/expansion_stress_limit=10e6 Outputs/file_base=concrete_expansion_microcracking_free_out'
       allow_test_objects = True
       detail = 'under free expansion conditions, '
-      min_slots = 2 # 1662 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1662 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_free_shrinkage]
       type = 'CSVDiff'
@@ -28,7 +28,7 @@
                  'Outputs/file_base=concrete_expansion_microcracking_shrinkage_out'
       allow_test_objects = True
       detail = 'under free shrinkage conditions, '
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_free_expansion_excluding_confinement_effect]
       type = 'CSVDiff'
@@ -38,7 +38,7 @@
       cli_args = 'Materials/microcracking/expansion_stress_limit=10e6 Materials/microcracking/include_confinement_effects=false Outputs/file_base=concrete_expansion_microcracking_excluding_confinement_effect_out'
       allow_test_objects = True
       detail = 'under free expansion conditions excluding confinement effect, '
-      min_slots = 2 # 1663 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1663 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_free_expansion_no_isotropic_expansion]
       type = 'CSVDiff'
@@ -48,7 +48,7 @@
       cli_args = 'Materials/microcracking/expansion_stress_limit=10e6 Materials/microcracking/assume_isotropic_expansion=false Outputs/file_base=concrete_expansion_microcracking_no_isotropic_expansion_out'
       allow_test_objects = True
       detail = 'under free expansion conditions without the assumption of isotropic expansion, '
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_5]
       type = 'CSVDiff'
@@ -58,7 +58,7 @@
       cli_args = 'Materials/microcracking/expansion_stress_limit=10e6 BCs/load_x/value=-5e6 Outputs/file_base=concrete_expansion_microcracking_5_out'
       allow_test_objects = True
       detail = 'with a 5 MPa compressive pressure in the x direction, '
-      min_slots = 2 # 1662 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1662 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_10]
       type = 'CSVDiff'
@@ -68,7 +68,7 @@
       cli_args = 'Materials/microcracking/expansion_stress_limit=10e6 BCs/load_x/value=-10e6 Outputs/file_base=concrete_expansion_microcracking_10_out'
       allow_test_objects = True
       detail = 'with a 10 MPa compressive pressure in the x direction, '
-      min_slots = 2 # 1663 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1663 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_5_5]
       type = 'CSVDiff'
@@ -79,7 +79,7 @@
                  'Outputs/file_base=concrete_expansion_microcracking_5_5_out'
       allow_test_objects = True
       detail = 'with a 5 MPa compressive pressure in the x and y directions, '
-      min_slots = 2 # 1664 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1664 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_10_10]
       type = 'CSVDiff'
@@ -90,7 +90,7 @@
                  'Outputs/file_base=concrete_expansion_microcracking_10_10_out'
       allow_test_objects = True
       detail = 'with a 10 MPa compressive pressure in the x and y directions, '
-      min_slots = 2 # 1660 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1660 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_5_5_5]
       type = 'CSVDiff'
@@ -101,7 +101,7 @@
                  'Outputs/file_base=concrete_expansion_microcracking_5_5_5_out'
       allow_test_objects = True
       detail = 'with a 5 MPa compressive pressure in the x, y, and z directions, '
-      min_slots = 2 # 1663 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1663 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [concrete_expansion_load_10_10_10]
       type = 'CSVDiff'
@@ -112,7 +112,7 @@
                  'Outputs/file_base=concrete_expansion_microcracking_10_10_10_out'
       allow_test_objects = True
       detail = 'and with a 10 MPa compressive pressure in the x, y, and z directions.'
-      min_slots = 2 # 1663 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1663 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
   []
   [concrete_microcracking_damage_isotropic_error]
@@ -122,7 +122,7 @@
     cli_args = 'Materials/microcracking/expansion_stress_limit=10e6 Materials/inactive=concrete Materials/aniso/type=ComputeElasticityTensor Materials/aniso/fill_methode=orthotropic Materials/aniso/C_ijkl="1 1 1 1 1 1 1 1 1"'
     allow_test_objects = True
     requirement = 'The ConcreteExpansionMicrocrackingDamage model shall generate an error if used with a material that is not guaranteed isotropic'
-    min_slots = 2 # 1639 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1639 MB per slot observed in https://civet.inl.gov/job/4456657/
   []
   [error_message]
     requirement = 'Blackbear shall produce an error message when '
@@ -132,7 +132,7 @@
       expect_err = 'is a required parameter for include_confinement_effects = true'
       allow_test_objects = True
       detail = 'considering confinement effect without specifying expansion_stress_limit.'
-      min_slots = 2 # 1618 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1618 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
     [expansion_stress_limit_parameter_negative_error]
       type = 'RunException'
@@ -141,7 +141,7 @@
       cli_args = 'Materials/microcracking/expansion_stress_limit=-10e6'
       allow_test_objects = True
       detail = 'considering confinement effect with negative expansion_stress_limit.'
-      min_slots = 2 # 1619 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1619 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
   []
 []

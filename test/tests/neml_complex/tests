@@ -8,7 +8,7 @@
     issues = '#59'
     design = 'NEMLStress.md'
     requirement = 'BlackBear shall be capable of using the NEML library to compute the response of an inelastic material'
-    min_slots = 2 # 1651 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1651 MB per slot observed in https://civet.inl.gov/job/4456657/
   [../]
   [./neml_inelastic_dt]
     type = 'CSVDiff'
@@ -19,6 +19,6 @@
     issues = '#169'
     design = 'NEMLStress.md'
     requirement = 'BlackBear shall be capable of using a timestep limit computed by the NEML coupling material'
-    min_slots = 2 # 1652 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+    min_slots = 2 # 1652 MB per slot observed in https://civet.inl.gov/job/4456657/
   [../]
 []

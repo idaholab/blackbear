@@ -18,7 +18,7 @@
                  'Postprocessors/error/variable=volumetric_strain '
                  'Postprocessors/error/function=strain_function'
       detail = 'a comparison of the ASR volumetric strain to an analytic function, '
-      min_slots = 2 # 1690 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1690 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
 
     [case2]
@@ -32,7 +32,7 @@
                  'Materials/ASR_expansion/latency_time=-126.1'
       detail = 'a maximum volumetric expansion of 0.76e-3, characteristic time of 66.84, and latency '
                'time of -126.1, '
-      min_slots = 2 # 1686 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1686 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
 
     [case3]
@@ -46,7 +46,7 @@
                  'Materials/ASR_expansion/latency_time=-2.55'
       detail = 'and a maximum volumetric expansion of 0.38e-3, characteristic time of 17.24, and '
                'latency time of -2.55.'
-      min_slots = 2 # 1686 MB per slot observed during https://civet.inl.gov/job/4456657/ during step Valgrind found in recipe file recipes/moosebuild/blackbear/Valgrind.cfg. Usage is over or within 100 MB of the total memory limit based on a 1600 MB per slot limit.
+      min_slots = 2 # 1686 MB per slot observed in https://civet.inl.gov/job/4456657/
     []
   []
 []
