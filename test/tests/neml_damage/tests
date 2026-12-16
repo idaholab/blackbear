@@ -7,5 +7,6 @@
       requirement = "BlackBear shall output the damage value for NEML models."
       issues = '#305'
       design = 'NEMLStress.md'
+    min_slots = 2 # 1665 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []

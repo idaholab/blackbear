@@ -10,6 +10,7 @@
       allow_test_objects = True
       cli_args = 'Outputs/file_base=uniaxial_tension_out'
       detail = ' in uniaxial tensile loading.'
+      min_slots = 2 # 1672 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     # We are having issues to run this one, we are working to resolve this
     # [uniaxial_tension_mesh_sensitivity]
@@ -33,6 +34,7 @@
                   Executioner/dt=10
                   Outputs/file_base=uniaxial_compression_out'
       detail = ' in uniaxial compressive loading.'
+      min_slots = 2 # 1669 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [dilatancy]
       type = 'CSVDiff'
@@ -45,6 +47,7 @@
                   Materials/damage_plasticity_model/dilatancy_factor=0.30
                   Outputs/file_base=dilatancy_out'
       detail = ' when factor_controlling_dilatancy is changed.'
+      min_slots = 2 # 1666 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [shear]
       type = 'CSVDiff'
@@ -53,6 +56,7 @@
       allow_test_objects = True
       cli_args = 'Outputs/file_base=shear_test_out'
       detail = ' in shear loading.'
+      min_slots = 2 # 1667 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [error_message_check]
@@ -64,7 +68,8 @@
       expect_err = "Model perfect_plasticity is not a DamagePlasticityStressUpdate object"
       allow_test_objects = True
       detail = ' when inelastic_models is not given as damage_plasticity_model'
-    [] 
+      min_slots = 2 # 1647 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
+    []
     [inelastic_models_size]
        type = 'RunException'
        input = 'uniaxial_test.i'
@@ -72,6 +77,7 @@
        expect_err = "ComputeMultipleInelasticDamageStress currently can only have one model specified in 'inelastic_models'"
        allow_test_objects = True
        detail = ' when inelastic_models has more than one model as input'
-    []          
+       min_slots = 2 # 1647 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
+    []
   []
 []
