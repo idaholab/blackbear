@@ -10,6 +10,7 @@
       cli_args = 'Outputs/file_base=mazars_tension_out'
       exodiff = 'mazars_tension_out.e'
       detail = 'in tension '
+      min_slots = 2 # 1661 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [mazars_compression]
       type = 'Exodiff'
@@ -18,6 +19,7 @@
                  'Executioner/end_time=0.01'
       exodiff = 'mazars_compression_out.e'
       detail = 'and in compression.'
+      min_slots = 2 # 1660 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
   [mazars_damage_isotropic_error]
@@ -26,5 +28,6 @@
     expect_err = 'MazarsDamage requires that the elasticity tensor be guaranteed isotropic'
     cli_args = 'Materials/inactive=elasticity Materials/aniso/type=ComputeElasticityTensor Materials/aniso/fill_methode=orthotropic Materials/aniso/C_ijkl="1 1 1 1 1 1 1 1 1"'
     requirement = 'The MazarsDamage model shall generate an error if used with a material that is not guaranteed isotropic'
+    min_slots = 2 # 1633 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []

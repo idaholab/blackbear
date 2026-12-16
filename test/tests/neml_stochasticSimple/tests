@@ -10,5 +10,6 @@
     requirement = 'BlackBear shall provide the ability to use the NEML library to model
                    material response, and allow for parameters defined in the xml file
                    to be overridden in the BlackBear input file'
+    min_slots = 2 # 1765 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   []
 []

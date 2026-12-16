@@ -10,6 +10,7 @@
     capabilities = 'superlu'
     requirement = 'Blackbear shall be capable of running a TM model with inelastic
                    material exhibiting power law creep behavior.'
+    min_slots = 2 # 1683 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   [../]
   [./test5a_lim_neml]
     type = 'CSVDiff'
@@ -21,5 +22,6 @@
     requirement = 'Blackbear shall be capable of using the NEML library to
                    simulate an inelastic material exhibiting power law creep
                    behavior.'
+    min_slots = 2 # 1676 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   [../]
 []

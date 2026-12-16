@@ -9,6 +9,7 @@
       input = 'AverageExtensionRatio.i'
       csvdiff = 'AverageExtensionRatio_out.csv'
       detail = "The system shall provide a postprocessor that computes the average extension ratio between two sets of points."
+      min_slots = 2 # 1645 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [first_point_last_point_size_match_error]
       prereq = AverageExtensionRatio/computation_average_extension_ratio
@@ -18,6 +19,7 @@
       cli_args = "Postprocessors/avg_extension_raio/first_point='60.0 0.0 0.0'"
       allow_test_objects = True
       detail = "AverageExtensionRatio shall generate an error if the sizes of the specified sets of points do not match."
+      min_slots = 2 # 1617 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
     [first_point_size_zero_error]
       prereq = AverageExtensionRatio/first_point_last_point_size_match_error
@@ -27,6 +29,7 @@
       cli_args = "Postprocessors/avg_extension_raio/first_point='' Postprocessors/avg_extension_raio/last_point=''"
       allow_test_objects = True
       detail = "AverageExtensionRatio shall generate an error if the size of either of the sets of points is zero."
+      min_slots = 2 # 1618 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
     []
   []
 []

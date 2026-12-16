@@ -9,6 +9,7 @@
     collections = 'SYSTEM'
     requirement = 'BlackBear shall be capable of interfacing with the NEML library to compute
                    stress'
+    min_slots = 2 # 1646 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   [../]
   [./neml_linear_elastic_variableOverwrite]
     type = 'CSVDiff'
@@ -19,6 +20,7 @@
     requirement = 'BlackBear shall be capable of using the NEML library to compute the
                    response of a linearly elastic material parsed from xml.
                    Parameters defined in the xml can be overwritten by variables in the input file.'
+    min_slots = 2 # 1646 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   [../]
   [./neml_linear_elastic_simpleMaterial]
     issues = '#78'
@@ -30,6 +32,7 @@
     design = 'NEMLStress.md'
     requirement = 'BlackBear shall be capable of using the NEML library to compute the
                    response of a linearly elastic material defined in a material class'
+    min_slots = 2 # 1644 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   [../]
   [./neml_linear_elastic_thermal]
     type = 'CSVDiff'
@@ -40,5 +43,6 @@
     collections = 'SYSTEM'
     requirement = 'BlackBear shall be capable of interfacing with the NEML library to compute
                    thermal expansion'
+    min_slots = 2 # 1652 MB per slot observed in valgrind testing on https://civet.inl.gov/job/4456657/
   [../]
 []
