@@ -14,6 +14,7 @@
   [./neml_linear_elastic_variableOverwrite]
     type = 'CSVDiff'
     input = 'le_stress_variableOverwrite.i'
+    prereq = 'neml_linear_elastic'
     csvdiff = 'le_stress_out.csv'
     capabilities = 'neml'
     design = 'NEMLStress.md'
@@ -26,6 +27,7 @@
     issues = '#78'
     type = 'CSVDiff'
     input = 'le_stress_simpleMaterial.i'
+    prereq = 'neml_linear_elastic_variableOverwrite'
     csvdiff = 'le_stress_out.csv'
     capabilities = 'neml'
     allow_test_objects = true
