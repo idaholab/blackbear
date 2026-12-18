@@ -205,3 +205,6 @@ python/peacock/tests/postprocessor_tab/TestPostprocessorPluginManager_test_scrip
 
 build
 blackbear.yaml
+
+# Checkpoint directories written by --recover test runs
+*_cp/
