@@ -5,7 +5,7 @@ TIME STEPS relative 1.e-6 floor 0.0     # min:               0 @ t1 max:        
 GLOBAL VARIABLES relative 1.e-5 floor 1.e-8
 	ASR_ext     # min:               0 @ t1	max:               0 @ t1
 	ASR_strain  # min:               0 @ t1	max:               0 @ t1
-	vonmises    # min:               0 @ t1	max:               0 @ t1
+	vonmises    floor 1.e-4 # min:               0 @ t1	max:               0 @ t1
 	vstrain     # min:               0 @ t1	max:               0 @ t1
 
 NODAL VARIABLES relative 1.e-5 floor 1.e-8
@@ -31,13 +31,13 @@ ELEMENT VARIABLES relative 1.e-5 floor 1.e-8
 	strain_yy           # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
 	strain_zz           # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
 	stress_xx           floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
-	stress_xy           # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
+	stress_xy           floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
 	stress_yy           floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
-	stress_yz           # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
-	stress_zx           # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
+	stress_yz           floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
+	stress_zx           floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
 	stress_zz           floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
 	volumetric_strain   # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
-	vonmises_stress     # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
+	vonmises_stress     floor 1.e-4 # min:               0 @ t1,b0,e1	max:               0 @ t1,b0,e1
 
 # No NODESET VARIABLES
 

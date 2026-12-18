@@ -19,10 +19,13 @@
   []
 
   [nan]
+    #This test originally used SubdomainPerElementGenerator, which put elements in
+    #block 2 based on element ID. That failed with distributed mesh, so using this
+    #location-based version instead.
     input = solid1
-    type = SubdomainPerElementGenerator
-    element_ids = '0 1 10 11 12 21 22 23 32 33 34 43 44 45 54 55'
-    subdomain_ids = '2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2'
+    type = ParsedSubdomainMeshGenerator
+    combinatorial_geometry = 'abs(x - y) < 0.15 & x < 0.6 & y < 0.6'
+    block_id = 2
   []
 
   add_subdomain_names = "solid2"
