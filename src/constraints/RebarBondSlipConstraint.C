@@ -26,6 +26,61 @@
 registerMooseObject("BlackBearApp", RebarBondSlipConstraint);
 registerMooseObject("BlackBearApp", ADRebarBondSlipConstraint);
 
+namespace
+{
+template <typename T>
+void
+storeBondSlipData(std::ostream & stream, T & data, void * context)
+{
+  dataStore(stream, data.slip_min, context);
+  dataStore(stream, data.slip_max, context);
+  dataStore(stream, data.slip_min_old, context);
+  dataStore(stream, data.slip_max_old, context);
+  dataStore(stream, data.bond_stress_min, context);
+  dataStore(stream, data.bond_stress_max, context);
+  dataStore(stream, data.bond_stress_min_old, context);
+  dataStore(stream, data.bond_stress_max_old, context);
+}
+
+template <typename T>
+void
+loadBondSlipData(std::istream & stream, T & data, void * context)
+{
+  dataLoad(stream, data.slip_min, context);
+  dataLoad(stream, data.slip_max, context);
+  dataLoad(stream, data.slip_min_old, context);
+  dataLoad(stream, data.slip_max_old, context);
+  dataLoad(stream, data.bond_stress_min, context);
+  dataLoad(stream, data.bond_stress_max, context);
+  dataLoad(stream, data.bond_stress_min_old, context);
+  dataLoad(stream, data.bond_stress_max_old, context);
+}
+} // namespace
+
+void
+dataStore(std::ostream & stream, RebarBondSlipConstraint::bondSlipData & data, void * context)
+{
+  storeBondSlipData(stream, data, context);
+}
+
+void
+dataLoad(std::istream & stream, RebarBondSlipConstraint::bondSlipData & data, void * context)
+{
+  loadBondSlipData(stream, data, context);
+}
+
+void
+dataStore(std::ostream & stream, ADRebarBondSlipConstraint::bondSlipData & data, void * context)
+{
+  storeBondSlipData(stream, data, context);
+}
+
+void
+dataLoad(std::istream & stream, ADRebarBondSlipConstraint::bondSlipData & data, void * context)
+{
+  loadBondSlipData(stream, data, context);
+}
+
 template <bool is_ad>
 InputParameters
 RebarBondSlipConstraintTempl<is_ad>::validParams()
@@ -59,6 +114,8 @@ RebarBondSlipConstraintTempl<is_ad>::RebarBondSlipConstraintTempl(
   : EqualValueEmbeddedConstraintTempl<is_ad>(parameters),
     _bondslip_model(
         this->template getParam<MooseEnum>("bondslip_model").template getEnum<BondSlipModel>()),
+    _bondslip(
+        this->template declareRestartableData<std::map<dof_id_type, bondSlipData>>("bondslip")),
     _component(libMesh::invalid_uint),
     _mesh_dimension(_mesh.dimension()),
     _disp_vars_nums(_mesh_dimension, libMesh::invalid_uint),

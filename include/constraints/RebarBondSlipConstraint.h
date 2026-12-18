@@ -13,6 +13,7 @@
 #include "Coupleable.h"
 #include "EqualValueEmbeddedConstraint.h"
 #include "Moose.h"
+#include "DataIO.h"
 
 /**
  * A RebarBondSlipConstraint enforces the constraint between concrete and
@@ -27,32 +28,6 @@ public:
   RebarBondSlipConstraintTempl(const InputParameters & parameters);
   virtual void initialSetup() override;
   virtual void timestepSetup() override;
-
-  void reinitConstraint() override;
-
-  /**
-   * Determine whether the coupled variable is one of the displacement variables,
-   * and find its component
-   * @param var_num The number of the variable to be checked
-   * @param component The component index computed in this routine
-   * @return bool indicating whether the coupled variable is one of the displacement variables
-   */
-  bool getCoupledVarComponent(unsigned int var_num, unsigned int & component);
-
-protected:
-  virtual GenericReal<is_ad> computeQpResidual(Moose::ConstraintType type) override;
-  virtual Real computeQpJacobian(Moose::ConstraintJacobianType type) override;
-  virtual Real computeQpOffDiagJacobian(Moose::ConstraintJacobianType type,
-                                        unsigned int jvar) override;
-
-  /// method to calculate the tangential direction for the rebars
-  virtual void computeTangent();
-
-  /// node element constraint bond slip model
-  const enum class BondSlipModel {
-    CONCRETE_REBAR_MODEL,
-    ELASTIC_PERFECT_PLASTIC_MODEL
-  } _bondslip_model;
 
   /**
    * Struct designed to hold info about the bond-slip history
@@ -90,8 +65,35 @@ protected:
     }
   };
 
-  /// storage for the bond-slip history values for each of the nodes
-  std::map<dof_id_type, bondSlipData> _bondslip;
+  void reinitConstraint() override;
+
+  /**
+   * Determine whether the coupled variable is one of the displacement variables,
+   * and find its component
+   * @param var_num The number of the variable to be checked
+   * @param component The component index computed in this routine
+   * @return bool indicating whether the coupled variable is one of the displacement variables
+   */
+  bool getCoupledVarComponent(unsigned int var_num, unsigned int & component);
+
+protected:
+  virtual GenericReal<is_ad> computeQpResidual(Moose::ConstraintType type) override;
+  virtual Real computeQpJacobian(Moose::ConstraintJacobianType type) override;
+  virtual Real computeQpOffDiagJacobian(Moose::ConstraintJacobianType type,
+                                        unsigned int jvar) override;
+
+  /// method to calculate the tangential direction for the rebars
+  virtual void computeTangent();
+
+  /// node element constraint bond slip model
+  const enum class BondSlipModel {
+    CONCRETE_REBAR_MODEL,
+    ELASTIC_PERFECT_PLASTIC_MODEL
+  } _bondslip_model;
+
+  /// storage for the bond-slip history values for each of the nodes (restartable so that the
+  /// hysteretic history survives recover and restart)
+  std::map<dof_id_type, bondSlipData> & _bondslip;
 
   /// constraint model with elastic perfect plastic force slip model
   void elasticPerfectPlasticModel(const GenericReal<is_ad> slip,
@@ -162,3 +164,11 @@ private:
 
 typedef RebarBondSlipConstraintTempl<false> RebarBondSlipConstraint;
 typedef RebarBondSlipConstraintTempl<true> ADRebarBondSlipConstraint;
+
+/// Restart/recover support for the bond-slip history of each node
+void dataStore(std::ostream & stream, RebarBondSlipConstraint::bondSlipData & data, void * context);
+void dataLoad(std::istream & stream, RebarBondSlipConstraint::bondSlipData & data, void * context);
+void
+dataStore(std::ostream & stream, ADRebarBondSlipConstraint::bondSlipData & data, void * context);
+void
+dataLoad(std::istream & stream, ADRebarBondSlipConstraint::bondSlipData & data, void * context);

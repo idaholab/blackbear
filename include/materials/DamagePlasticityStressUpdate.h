@@ -26,6 +26,7 @@ public:
 
 protected:
   virtual void initQpStatefulProperties() override;
+  virtual void initializeReturnProcess() override;
   virtual void finalizeReturnProcess(const RankTwoTensor & rotation_increment) override;
 
 private:

@@ -120,6 +120,23 @@ DamagePlasticityStressUpdate::DamagePlasticityStressUpdate(const InputParameters
 void
 DamagePlasticityStressUpdate::initQpStatefulProperties()
 {
+  _min_ep[_qp] = 0.;
+  _mid_ep[_qp] = 0.;
+  _max_ep[_qp] = 0.;
+  _sigma0[_qp] = 0.;
+  _sigma1[_qp] = 0.;
+  _sigma2[_qp] = 0.;
+  _intnl0[_qp] = 0.;
+  _intnl1[_qp] = 0.;
+  _tD[_qp] = 0.;
+  _cD[_qp] = 0.;
+  _D[_qp] = 0.;
+  MultiParameterPlasticityStressUpdate::initQpStatefulProperties();
+}
+
+void
+DamagePlasticityStressUpdate::initializeReturnProcess()
+{
   /* There are multiple ways to determine the correct element length (or the characteristic length)
       used, the following commented lines show several different options. Some other options are
       still being considered. In this code, we define the element length as the cube root of the
@@ -134,23 +151,12 @@ DamagePlasticityStressUpdate::initQpStatefulProperties()
   //       (_current_elem->length(0, 1) + _current_elem->length(1, 2) + _current_elem->length(0, 4))
   //       / 3.;
 
+  // The following properties are not stateful, so they must be set whenever the model is evaluated:
   _ele_len[_qp] = std::cbrt(_current_elem->volume());
-
   _gt[_qp] = _FEt / _ele_len[_qp];
   _gc[_qp] = _FEc / _ele_len[_qp];
 
-  _min_ep[_qp] = 0.;
-  _mid_ep[_qp] = 0.;
-  _max_ep[_qp] = 0.;
-  _sigma0[_qp] = 0.;
-  _sigma1[_qp] = 0.;
-  _sigma2[_qp] = 0.;
-  _intnl0[_qp] = 0.;
-  _intnl1[_qp] = 0.;
-  _tD[_qp] = 0.;
-  _cD[_qp] = 0.;
-  _D[_qp] = 0.;
-  MultiParameterPlasticityStressUpdate::initQpStatefulProperties();
+  MultiParameterPlasticityStressUpdate::initializeReturnProcess();
 }
 
 void
