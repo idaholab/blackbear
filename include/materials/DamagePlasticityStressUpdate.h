@@ -27,7 +27,23 @@ public:
 protected:
   virtual void initQpStatefulProperties() override;
   virtual void initializeReturnProcess() override;
-  virtual void finalizeReturnProcess(const RankTwoTensor & rotation_increment) override;
+
+  /**
+   * Writes the damage variable and the output properties. The base class calls this at the
+   * end of every successful updateState, including an elastic step (admissible trial stress)
+   * where no return map is performed. MOOSE swaps the current and old slots of stateful
+   * properties instead of copying them, so a damage variable that was not written on an
+   * elastic step would alternate between its last two values.
+   * @param stress[in] The admissible effective (undamaged) stress (unused)
+   * @param stress_params[in] The principal values of stress: the trial values on an elastic
+   * step, the returned values on a plastic step
+   * @param intnl[in] The current internal parameters (tensile and compressive damage states)
+   * @param rotation_increment[in] The large-strain rotation increment (unused)
+   */
+  virtual void finalizeUpdateState(const RankTwoTensor & stress,
+                                   const std::vector<Real> & stress_params,
+                                   const std::vector<Real> & intnl,
+                                   const RankTwoTensor & rotation_increment) override;
 
 private:
   ///Yield function tolerance (user parameter)
@@ -162,25 +178,31 @@ private:
   Real dbeta1(const std::vector<Real> & intnl) const;
 
   /**
-   * weighfac is the weight factor, defined interms of the ratio of sum of  principal stresses
-   * to the sum of absolute value of the principal stresses
-   * @param stress_params is the array of principal stresses
-   * @return wf
+   * weighfac is the weight factor, defined in terms of the ratio of the sum of the positive
+   * principal stresses to the sum of the absolute values of the principal stresses.
+   * At zero stress (0/0) the weight factor is set to zero.
+   * @param stress_params[in] The array of principal stresses
+   * @param wf[out] The weight factor
    */
   void weighfac(const std::vector<Real> & stress_params, Real & wf) const;
 
   /**
-   * dweighfac is the derivative of the weight factor
-   * @param stress_params is the array of principal stresses
-   * @param wf is the weight factor
-   * @return dwf
+   * dweighfac computes the weight factor and its derivative with respect to the principal
+   * stresses. The weight factor is not differentiable where a principal stress is zero: the
+   * derivative for a zero principal stress is taken from the non-positive side, and at zero
+   * stress wf and dwf are set to zero.
+   * @param stress_params[in] The array of principal stresses
+   * @param wf[out] The weight factor
+   * @param dwf[out] The derivative of the weight factor with respect to stress_params
    */
   void dweighfac(const std::vector<Real> & stress_params, Real & wf, std::vector<Real> & dwf) const;
 
   /**
-   * damageVar is the  degradation damage variable as defined in Eqn. 43 in Lee (1998)
-   * @param stress_params is the array of principal stresses
-   * @param intnl (Array containing damage states in tension and compression, respectively)
+   * damageVar is the degradation damage variable as defined in Eqn. 43 in Lee (1998).
+   * It also writes the tensile and compressive damage material properties.
+   * @param stress_params[in] The array of principal stresses
+   * @param intnl[in] The array containing damage states in tension and compression,
+   * respectively
    * @return value of damageVar
    */
   Real damageVar(const std::vector<Real> & stress_params, const std::vector<Real> & intnl) const;
